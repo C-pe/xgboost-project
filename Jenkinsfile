@@ -75,6 +75,12 @@ pipeline {
                 echo PROJECT FILES PACKAGED SUCCESSFULLY.
                 '''
             }
-        }        
+        }
+        stage('Archive') {
+            steps {
+                echo 'Archiving the release package...'
+                archiveArtifacts artifacts: 'release_package/**', fingerprint: true
+            }
+        }
     }
 }
