@@ -19,6 +19,20 @@ pipeline {
             }
         }
 
+        stage('Dependency Validation') {
+            steps {
+                echo 'Checking installed Python package dependencies...'
+
+                bat '''
+                "C:/Users/PROSPER/anaconda3/envs/xgboost-py311-test/python.exe" -m pip check
+
+                if errorlevel 1 exit /b 1
+
+                echo Dependency validation completed successfully.
+                '''
+            }
+        }
+
         stage('Test') {
             steps {
                 echo 'Checking Python environment and project libraries...'
