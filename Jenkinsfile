@@ -56,5 +56,25 @@ pipeline {
                 '''
             }
         }
+        stage('Package') {
+            steps {
+                echo 'Preparing the XGBoost project for release...'
+
+                bat '''
+                if not exist release_package mkdir release_package
+
+                copy /Y fresh_test.py release_package\\fresh_test.py
+                if errorlevel 1 exit /b 1
+
+                copy /Y requirements.txt release_package\\requirements.txt
+                if errorlevel 1 exit /b 1
+
+                copy /Y xgb_model.json release_package\\xgb_model.json
+                if errorlevel 1 exit /b 1
+
+                echo PROJECT FILES PACKAGED SUCCESSFULLY.
+                '''
+            }
+        }        
     }
 }
